@@ -1,35 +1,70 @@
 import Link from "next/link";
 
-const features = [
+const valueProps = [
   {
-    title: "Modello dati su misura per l'accoglienza",
+    badge: "Zero doppie prenotazioni",
+    title: "Calendario notturno preciso ogni singolo giorno",
     description:
-      "Custom Post Type hcore_room e hcore_booking con tassonomie per tipologie e dotazioni, stati prenotazione (in attesa, confermata, annullata, completata) e metadati tipizzati.",
+      "Ogni richiesta impegna le notti selezionate e gestisce più unità identiche della stessa tipologia, così non rischi sovrapposizioni né rifiuti evitabili.",
   },
   {
-    title: "Motore di disponibilità notturna",
+    badge: "Più richieste inviate",
+    title: "Ricerca rapida e modulo già precompilato",
     description:
-      "Tabella dedicata {$wpdb->prefix}hcore_availability indicizzata per notte, gestione di più unità identiche, soggiorni minimi, ricerca disponibilità e blocco/rilascio automatico.",
+      "L'ospite sceglie date, adulti e bambini, vede solo gli alloggi liberi con il totale delle notti e passa al modulo con camera e date già compilate.",
   },
   {
-    title: "Frontend integrabile e stili personalizzabili",
+    badge: "Gestione senza caos",
+    title: "Tutte le prenotazioni in un unico posto in bacheca",
     description:
-      "Form di ricerca disponibilità e modulo prenotazione con precompilazione parametri, messaggi di esito/errore e custom properties CSS (--hcore-*), documentati nel manuale.",
+      "Controlla in pochi clic ospiti, periodi, importi e stati (in attesa, confermata, annullata, completata) con notifiche email automatiche e rilascio immediato delle notti annullate.",
   },
   {
-    title: "Architettura estendibile via hook",
+    badge: "Parti gratis, cresci senza limiti",
+    title: "Una base solida e gratuita che resta tua su WordPress",
     description:
-      "Filtri e azioni come hcore_calculate_room_price, hcore_is_room_available, hcore_booking_created e hcore_booking_status_changed per collegare moduli Pro senza alterare il core.",
+      "Nessun canone mensile sul motore core e piena proprietà dei tuoi dati su WordPress, con la libertà di aggiungere in futuro estensioni mirate senza cambiare metodo di lavoro.",
+  },
+];
+
+const scenarios = [
+  {
+    title: "B&B e affittacamere",
+    description:
+      "Trasforma le visite al sito in richieste chiare con date, numero di ospiti e camera già definiti, riducendo i messaggi incompleti via email o telefono.",
   },
   {
-    title: "Conforme a WordPress.org e Plugin Check",
+    title: "Case vacanza e appartamenti",
     description:
-      "Prefissi univoci hcore_, licenza GPLv2+, sanitizzazione e escaping rigorosi, controlli nonce e capability, disinstallazione pulita e zero errori/warning su Plugin Check.",
+      "Imposta soggiorni minimi, capienza e tariffe per notte per mostrare solo soluzioni adatte al periodo richiesto e liberare subito le date in caso di annullamento.",
   },
   {
-    title: "Separazione netta tra plugin core e tema",
+    title: "Piccoli hotel e strutture multi-unità",
     description:
-      "Tutta la logica di prenotazione e disponibilità resta nel plugin gratuito, lasciando al tema la sola presentazione visiva.",
+      "Gestisci più camere identiche della stessa categoria scalando automaticamente la disponibilità notte per notte al variare delle prenotazioni attive.",
+  },
+];
+
+const faqs = [
+  {
+    question: "Il plugin core è davvero gratuito?",
+    answer:
+      "Sì. Hospitality Booking Core è un plugin gratuito per WordPress progettato per coprire la gestione essenziale di alloggi, disponibilità notturna e richieste di prenotazione.",
+  },
+  {
+    question: "Posso usarlo con il mio tema WordPress attuale?",
+    answer:
+      "Sì. È pensato per integrarsi con i temi WordPress e offre variabili CSS per armonizzare colori, bordi e arrotondamenti allo stile del tuo sito.",
+  },
+  {
+    question: "Cosa succede se un ospite annulla o devo cancellare una richiesta?",
+    answer:
+      "Impostando la prenotazione su annullata o eliminandola, le notti vengono liberate automaticamente e tornano subito disponibili per nuove richieste.",
+  },
+  {
+    question: "Ricevo un avviso quando arriva una nuova richiesta dal sito?",
+    answer:
+      "Sì. Il plugin invia notifiche email automatiche alla creazione della richiesta e agli aggiornamenti di stato.",
   },
 ];
 
@@ -42,7 +77,9 @@ export default function HomePage() {
             Hospitality Booking Core
           </a>
           <nav className="nav" aria-label="Navigazione principale">
-            <a href="#funzionalita">Funzionalità</a>
+            <a href="#benefici">Benefici</a>
+            <a href="#strutture">Per chi è</a>
+            <a href="#faq">FAQ</a>
           </nav>
         </div>
       </header>
@@ -51,52 +88,57 @@ export default function HomePage() {
         <section className="hero">
           <div className="container hero-grid">
             <div>
-              <p className="badge">Plugin WordPress Core · GPLv2+</p>
+              <p className="badge">Plugin WordPress Core · Edizione Gratuita</p>
               <h1>
-                Prenotazioni e disponibilità notturna per strutture ricettive su
-                WordPress.
+                Ricevi più richieste di soggiorno dirette sul tuo sito, con
+                disponibilità sempre sotto controllo.
               </h1>
               <p className="hero-lead">
-                <strong>Hospitality Booking Core</strong> fornisce le basi dati,
-                il motore di disponibilità per notte, i componenti frontend, la
-                gestione prenotazioni in bacheca e gli hook pubblici per
-                estendere il sistema in modo pulito.
+                <strong>Hospitality Booking Core</strong> è il plugin core
+                gratuito per WordPress dedicato alle strutture ricettive:
+                aiuta i visitatori a trovare camere o appartamenti liberi nelle
+                date desiderate e ti permette di gestire ogni richiesta in modo
+                ordinato, senza dipendere da piattaforme esterne per il primo
+                contatto.
               </p>
               <div className="hero-actions">
                 <Link
                   href="/hospitality-booking-core-docs"
                   className="btn btn-primary"
                 >
-                  Apri il manuale Docs
+                  Apri il manuale d&apos;uso
                 </Link>
-                <a href="#funzionalita" className="btn btn-secondary">
-                  Esplora le funzionalità
+                <a href="#benefici" className="btn btn-secondary">
+                  Scopri i benefici
                 </a>
               </div>
             </div>
 
-            <aside className="hero-panel" aria-label="Riepilogo architettura">
-              <p className="panel-label">Architettura dell&apos;ecosistema</p>
+            <aside
+              className="hero-panel"
+              aria-label="Cosa cambia per la tua struttura"
+            >
+              <p className="panel-label">Perché sceglierlo sul tuo sito</p>
               <ul className="arch-list">
                 <li>
-                  <strong>Plugin Core Free</strong>
+                  <strong>Più chiarezza per chi prenota</strong>
                   <span>
-                    CPT alloggi e prenotazioni, tabella disponibilità, calcolo
-                    base, notifiche email e hook.
+                    Date, ospiti e totale notti sono subito visibili, così
+                    arrivi a richieste già mirate.
                   </span>
                 </li>
                 <li>
-                  <strong>Tema Free</strong>
+                  <strong>Meno tempo perso a incrociare le date</strong>
                   <span>
-                    Solo layout, tipografia, template e pattern visivi: nessuna
-                    logica di prenotazione nel tema.
+                    La disponibilità viene verificata per notte e aggiornata
+                    quando confermi o annulli una prenotazione.
                   </span>
                 </li>
                 <li>
-                  <strong>Moduli Pro (esterni)</strong>
+                  <strong>Base gratuita pronta a evolvere</strong>
                   <span>
-                    Tariffe stagionali, pagamenti online, sincronizzazione iCal e
-                    funzioni avanzate tramite hook.
+                    Inizi subito senza costi sul core e mantieni una struttura
+                    pulita per eventuali estensioni future.
                   </span>
                 </li>
               </ul>
@@ -104,23 +146,72 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="funzionalita" className="section">
+        <section id="benefici" className="section">
           <div className="container">
             <div className="section-head">
-              <p className="eyebrow">Caratteristiche principali</p>
-              <h2>Progettato per hotel, B&amp;B, case vacanza e agriturismi</h2>
+              <p className="eyebrow">Valore concreto ogni giorno</p>
+              <h2>
+                Progettato per trasformare le visite in prenotazioni ordinate
+              </h2>
               <p>
-                Una base solida e manutenibile, costruita rispettando le regole
-                del Theme e Plugin Review Team di WordPress.org.
+                Ogni funzione del plugin core ha un obiettivo pratico: far
+                trovare in fretta l&apos;alloggio giusto all&apos;ospite e
+                semplificare il lavoro quotidiano della reception o del gestore.
               </p>
             </div>
 
             <div className="cards-grid">
-              {features.map((feature) => (
-                <article key={feature.title} className="card">
-                  <h3>{feature.title}</h3>
-                  <p>{feature.description}</p>
+              {valueProps.map((item) => (
+                <article key={item.title} className="card">
+                  <p className="badge">{item.badge}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="strutture" className="section section-alt">
+          <div className="container">
+            <div className="section-head">
+              <p className="eyebrow">Adatto a diverse realtà</p>
+              <h2>Un alleato pratico per l&apos;accoglienza</h2>
+              <p>
+                Che tu gestisca poche camere o più appartamenti, il plugin core
+                adatta disponibilità e capienza alle regole della tua
+                struttura.
+              </p>
+            </div>
+
+            <div className="cards-grid">
+              {scenarios.map((item) => (
+                <article key={item.title} className="card">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" className="section">
+          <div className="container">
+            <div className="section-head">
+              <p className="eyebrow">Domande frequenti</p>
+              <h2>Quello che vale la pena chiarire subito</h2>
+              <p>
+                Risposte dirette su gratuità del plugin core, compatibilità,
+                cancellazioni e notifiche.
+              </p>
+            </div>
+
+            <div className="faq-list">
+              {faqs.map((item) => (
+                <details key={item.question} className="faq-item">
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
               ))}
             </div>
           </div>
