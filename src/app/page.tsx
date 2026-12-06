@@ -94,9 +94,6 @@ export default function HomePage() {
             Hospitality Booking Core
           </a>
           <nav className="nav" aria-label="Navigazione principale">
-            <a href="#funzionalita">Funzionalità</a>
-            <a href="#strutture">Per chi è</a>
-            <a href="#faq">FAQ</a>
             <Link href="/hospitality-booking-core-docs">Manuale d&apos;uso</Link>
           </nav>
         </div>

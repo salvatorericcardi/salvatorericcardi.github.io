@@ -133,10 +133,7 @@ export default function DocsPage() {
             Hospitality Booking Core
           </Link>
           <nav className="nav" aria-label="Navigazione manuale d'uso">
-            <a href="#avvio-rapido">Avvio rapido</a>
-            <a href="#flussi-operativi">Flussi operativi</a>
-            <a href="#blocchi-shortcode">Blocchi e shortcode</a>
-            <a href="#personalizzazione">Aspetto grafico</a>
+            <Link href="/hospitality-booking-core-docs">Manuale d&apos;uso</Link>
           </nav>
         </div>
       </header>
