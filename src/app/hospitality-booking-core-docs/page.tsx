@@ -4,98 +4,121 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Manuale d'uso — Hospitality Booking Core",
   description:
-    "Manuale d'uso per l'utente finale di Hospitality Booking Core: configurazione iniziale, flussi operativi lato ospite e struttura, inserimento nelle pagine e personalizzazione.",
+    "Manuale d'uso per l'utente finale di Hospitality Booking Core: configurazione iniziale, flussi operativi quotidiani, blocchi e shortcode, personalizzazione CSS.",
 };
 
 const setupSteps = [
   {
     step: "1",
-    title: "Attiva il plugin nella bacheca WordPress",
+    title: "Installa e attiva il plugin",
     description:
-      "Installa e attiva Hospitality Booking Core da Plugin. Vengono predisposti il registro delle disponibilità notturne e le sezioni Alloggi e Prenotazioni nel menu di amministrazione.",
+      "Carica la cartella hospitality-booking-core in /wp-content/plugins/ e attivala da Plugin nella bacheca WordPress. Vengono creati Alloggi, Prenotazioni, le tassonomie e la tabella per la disponibilità notturna.",
   },
   {
     step: "2",
-    title: "Crea le schede dei tuoi alloggi",
+    title: "Crea le schede degli alloggi",
     description:
-      "Aggiungi camere, suite o appartamenti indicando prezzo a notte, numero di unità disponibili, capienza adulti e bambini e soggiorno minimo richiesto.",
+      "Vai su Alloggi → Aggiungi nuovo alloggio, inserisci titolo, descrizione, immagine in evidenza ed estratto, quindi compila il box Dettagli alloggio (prezzo base a notte, adulti e bambini massimi, unità disponibili, notti minime, superficie in mq).",
   },
   {
     step: "3",
-    title: "Inserisci ricerca e modulo nelle pagine del sito",
+    title: "Organizza tipologie e dotazioni",
     description:
-      "Usa i blocchi Shortcode nell'editor di WordPress per mostrare la ricerca disponibilità e il modulo di prenotazione dove preferisci (es. pagina Prenota o scheda alloggio).",
+      "Assegna Tipologie alloggio (es. Camera Matrimoniale, Appartamento) e Dotazioni (es. Wi-Fi, Balcone, Colazione) per rendere chiare e complete le schede pubbliche.",
   },
   {
     step: "4",
-    title: "Segui e aggiorna le prenotazioni ricevute",
+    title: "Pubblica blocco e shortcode nelle pagine",
     description:
-      "Quando arriva una richiesta ricevi una notifica email e trovi la scheda in Prenotazioni: aggiorna lo stato man mano che confermi, completi o annulli il soggiorno.",
+      "Inserisci il blocco Elenco Alloggi e gli shortcode di ricerca e prenotazione nelle pagine del sito (come Home, Alloggi o Prenota) per iniziare a ricevere richieste.",
   },
 ];
 
 const workflows = [
   {
     badge: "Flusso 1 · Percorso dell'ospite",
-    title: "Come un visitatore cerca le date e invia la richiesta",
+    title: "Come un ospite cerca le date e invia una richiesta",
     steps: [
-      "L'ospite imposta check-in, check-out, adulti e bambini nel modulo di ricerca disponibilità.",
-      "Il sistema controlla le notti richieste, la capienza e l'eventuale soggiorno minimo, mostrando solo gli alloggi liberi con il totale calcolato sulle notti.",
-      "Cliccando su «Seleziona alloggio», l'ospite apre il modulo di richiesta con alloggio, date e numero di ospiti già compilati.",
-      "Compilando nome, email, telefono ed eventuali note, l'ospite invia la richiesta e visualizza la conferma sullo schermo, mentre partono le notifiche email.",
+      "Nel modulo di ricerca l'ospite seleziona Check-in, Check-out, Adulti e Bambini e clicca su «Verifica disponibilità».",
+      "Il plugin verifica che le date siano valide, che la capienza sia rispettata e che l'alloggio abbia unità libere per tutte le notti richieste, calcolando il totale del soggiorno.",
+      "L'ospite sceglie l'alloggio e passa al modulo di prenotazione (con alloggio, date e ospiti già compilati se trasmessi dalla ricerca o dalla pagina).",
+      "Inserendo Nome, Email, Telefono (opzionale) e Note (opzionale), l'ospite invia la richiesta, ottiene il riscontro a schermo e fa partire le notifiche email.",
     ],
   },
   {
-    badge: "Flusso 2 · Gestione della struttura",
-    title: "Come gestire conferme, stati e camere libere in bacheca",
+    badge: "Flusso 2 · Gestione in bacheca",
+    title: "Come gestire le prenotazioni, gli stati e le notti libere",
     steps: [
-      "Appena viene inviata una richiesta, le notti del soggiorno risultano impegnate per evitare che altri ospiti prenotino gli stessi posti.",
-      "Dalla sezione Prenotazioni in bacheca apri la richiesta per controllare date, totale, recapiti dell'ospite e note.",
-      "Aggiornando lo stato (ad esempio in Confermata o Completata) mantieni traccia del ciclo del soggiorno e invii l'aggiornamento via email.",
-      "Se imposti la prenotazione su Annullata (oppure la elimini), le notti vengono liberate subito e l'alloggio torna disponibile per nuove ricerche.",
-    ],
-  },
-  {
-    badge: "Flusso 3 · Più unità della stessa camera",
-    title: "Come funziona la disponibilità quando hai più camere uguali",
-    steps: [
-      "Se hai più unità identiche (es. 4 Camere Superior), inserisci 4 nel campo delle unità disponibili sulla scheda dell'alloggio.",
-      "Ogni prenotazione attiva su quelle date scala una unità disponibile.",
-      "L'alloggio resta visibile tra i risultati finché c'è almeno una unità libera per ogni notte del periodo richiesto.",
+      "Apri Prenotazioni (sotto Alloggi nel menu WordPress) per consultare le richieste ricevute dal sito.",
+      "Entra nella singola prenotazione per verificare Stato prenotazione, Alloggio, Soggiorno (check-in e check-out), Ospiti, Totale soggiorno e recapiti/note dell'ospite.",
+      "Aggiorna lo stato tra In attesa, Confermata, Annullata e Completata e salva per inviare le relative notifiche email di aggiornamento all'ospite.",
+      "Se imposti lo stato su Annullata, il plugin libera automaticamente le notti associate; se ripristini lo stato su In attesa o Confermata, le notti vengono nuovamente bloccate solo se ancora disponibili.",
     ],
   },
 ];
 
-const shortcodesGuide = [
+const toolsReference = [
   {
-    title: "Modulo di ricerca disponibilità",
-    code: "[hcore_availability_search]",
-    whenToUse:
-      "Perfetto nella home page, in una pagina dedicata alla ricerca o in cima alla pagina di prenotazione.",
-    options: [
+    name: "Blocco «Elenco Alloggi» (hcore/rooms-list)",
+    usage:
+      "Mostra gli alloggi pubblicati direttamente nell'editor a blocchi di WordPress senza dover scrivere codici.",
+    attributes: [
       {
-        name: 'booking_page_url="https://tuosito.it/prenota/"',
-        desc: "Porta l'ospite alla pagina che contiene il modulo di prenotazione quando clicca su «Seleziona alloggio».",
+        key: "Layout verticale o orizzontale",
+        desc: "Scegli tra lista verticale o griglia orizzontale a più colonne direttamente dalle impostazioni del blocco.",
       },
       {
-        name: 'class="ricerca-home"',
-        desc: "Aggiunge una classe CSS dedicata per rifiniture grafiche mirate.",
+        key: "Mostra prezzo, capienza ed estratto",
+        desc: "Attiva o disattiva la visualizzazione di tariffa base, ospiti massimi ed estratto descriptivo.",
+      },
+      {
+        key: "URL pagina prenotazione (opzionale)",
+        desc: "Indirizza il pulsante «Prenota» alla pagina dedicata al modulo con l'alloggio già preselezionato.",
       },
     ],
   },
   {
-    title: "Modulo di richiesta prenotazione",
-    code: "[hcore_booking_form]",
-    whenToUse:
-      "Da inserire nella pagina Prenota oppure nella pagina di un singolo alloggio.",
-    options: [
+    name: "[hcore_availability_search]",
+    usage:
+      "Inserisce il form di ricerca disponibilità e l'elenco degli alloggi liberi con il calcolo del totale per il soggiorno.",
+    attributes: [
       {
-        name: 'room_id="42"',
-        desc: "Preseleziona uno specifico alloggio, utile quando il modulo è inserito nella pagina dedicata a quella camera o appartamento.",
+        key: 'booking_page_url="https://tuosito.it/prenota/"',
+        desc: "Porta l'ospite alla pagina che contiene il modulo di prenotazione quando seleziona un alloggio.",
       },
       {
-        name: 'class="modulo-prenota"',
-        desc: "Aggiunge una classe CSS dedicata al contenitore del modulo.",
+        key: 'class="ricerca-home"',
+        desc: "Aggiunge una classe CSS personalizzata al contenitore della ricerca.",
+      },
+    ],
+  },
+  {
+    name: "[hcore_booking_form]",
+    usage:
+      "Inserisce il form per inviare la richiesta di prenotazione, perfetto nella pagina Prenota o nella pagina del singolo alloggio.",
+    attributes: [
+      {
+        key: 'room_id="42"',
+        desc: "Preseleziona uno specifico alloggio nel menu a tendina del modulo.",
+      },
+      {
+        key: 'class="modulo-prenota"',
+        desc: "Aggiunge una classe CSS personalizzata al contenitore del modulo.",
+      },
+    ],
+  },
+  {
+    name: "[hcore_room_meta]",
+    usage:
+      "Mostra i dettagli compilati dell'alloggio (tipologia, tariffa base, ospiti massimi, soggiorno minimo, superficie, unità e dotazioni).",
+    attributes: [
+      {
+        key: 'room_id="42"',
+        desc: "Opzionale: se omesso, rileva automaticamente l'alloggio quando inserito nella pagina del singolo alloggio.",
+      },
+      {
+        key: 'class="dettagli-camera"',
+        desc: "Aggiunge una classe CSS personalizzata all'elenco dei dettagli.",
       },
     ],
   },
@@ -112,7 +135,7 @@ export default function DocsPage() {
           <nav className="nav" aria-label="Navigazione manuale d'uso">
             <a href="#avvio-rapido">Avvio rapido</a>
             <a href="#flussi-operativi">Flussi operativi</a>
-            <a href="#inserimento-pagine">Pagine e moduli</a>
+            <a href="#blocchi-shortcode">Blocchi e shortcode</a>
             <a href="#personalizzazione">Aspetto grafico</a>
           </nav>
         </div>
@@ -125,10 +148,10 @@ export default function DocsPage() {
               <p className="badge">Manuale d&apos;uso · Utente Finale</p>
               <h1>Guida pratica a Hospitality Booking Core</h1>
               <p className="hero-lead">
-                Questo manuale spiega passo dopo passo come configurare la tua
-                struttura su WordPress, pubblicare ricerca e modulo di
-                prenotazione sulle pagine del sito e gestire richieste, stati e
-                disponibilità ogni giorno.
+                Questa guida accompagna chi gestisce il sito e la struttura
+                nella configurazione iniziale, nell&apos;uso quotidiano in
+                bacheca e nella pubblicazione di blocchi e shortcode nelle
+                pagine WordPress.
               </p>
               <div className="hero-actions">
                 <a href="#flussi-operativi" className="btn btn-primary">
@@ -140,28 +163,28 @@ export default function DocsPage() {
               </div>
             </div>
 
-            <aside className="hero-panel" aria-label="Contenuti del manuale">
-              <p className="panel-label">Cosa trovi in questa guida</p>
+            <aside className="hero-panel" aria-label="Indice del manuale">
+              <p className="panel-label">Contenuti del manuale</p>
               <ul className="arch-list">
                 <li>
-                  <strong>Avvio rapido in 4 passi</strong>
+                  <strong>1. Avvio rapido e configurazione</strong>
                   <span>
-                    Attivazione, schede alloggi, tariffe, capienza e
-                    pubblicazione sul sito.
+                    Attivazione, schede alloggi, capienza, unità, notti minime e
+                    tassonomie.
                   </span>
                 </li>
                 <li>
-                  <strong>Flussi operativi dettagliati</strong>
+                  <strong>2. Flussi operativi quotidiani</strong>
                   <span>
-                    Percorso dell&apos;ospite, gestione stati in bacheca,
-                    annullamenti e multi-unità.
+                    Ricerca lato ospite, gestione prenotazioni, stati e
+                    rilascio automatico delle notti.
                   </span>
                 </li>
                 <li>
-                  <strong>Inserimento e stile</strong>
+                  <strong>3. Blocchi, shortcode e stile CSS</strong>
                   <span>
-                    Come posizionare i moduli nelle pagine e adattare i colori al
-                    tuo tema.
+                    Elenco Alloggi, ricerca, modulo prenotazione, riepilogo
+                    dettagli e personalizzazione colori.
                   </span>
                 </li>
               </ul>
@@ -172,11 +195,11 @@ export default function DocsPage() {
         <section id="avvio-rapido" className="section">
           <div className="container">
             <div className="section-head">
-              <p className="eyebrow">Primi passi</p>
-              <h2>Configurazione iniziale</h2>
+              <p className="eyebrow">Sezione 1 · Primi passi</p>
+              <h2>Avvio rapido e configurazione iniziale</h2>
               <p>
-                Quattro passaggi essenziali per preparare la struttura e iniziare
-                a ricevere richieste dal sito.
+                Completa questi quattro passaggi per preparare la struttura a
+                ricevere richieste dal sito.
               </p>
             </div>
 
@@ -195,11 +218,11 @@ export default function DocsPage() {
         <section id="flussi-operativi" className="section section-alt">
           <div className="container">
             <div className="section-head">
-              <p className="eyebrow">Come funziona nella pratica</p>
-              <h2>I flussi operativi del plugin</h2>
+              <p className="eyebrow">Sezione 2 · Operatività quotidiana</p>
+              <h2>Flussi operativi lato ospite e struttura</h2>
               <p>
-                Dalla ricerca delle date da parte dell&apos;ospite alla gestione
-                della richiesta in bacheca fino al rilascio delle notti.
+                Dalla ricerca delle date sul sito alla gestione delle richieste
+                nella sezione Prenotazioni di WordPress.
               </p>
             </div>
 
@@ -219,31 +242,30 @@ export default function DocsPage() {
           </div>
         </section>
 
-        <section id="inserimento-pagine" className="section">
+        <section id="blocchi-shortcode" className="section">
           <div className="container">
             <div className="section-head">
-              <p className="eyebrow">Pubblicazione sul sito</p>
-              <h2>Inserire ricerca e modulo di prenotazione nelle pagine</h2>
+              <p className="eyebrow">Sezione 3 · Pubblicazione sulle pagine</p>
+              <h2>Inserire blocchi e shortcode nelle pagine</h2>
               <p>
-                Aggiungi un blocco <strong>Shortcode</strong> nell&apos;editor
-                di WordPress e inserisci il codice corrispondente alla funzione
-                che vuoi mostrare.
+                Nell&apos;editor di WordPress puoi aggiungere il blocco{" "}
+                <strong>Elenco Alloggi</strong> oppure usare gli shortcode
+                dedicati qui sotto.
               </p>
             </div>
 
             <div className="cards-grid">
-              {shortcodesGuide.map((item) => (
-                <article key={item.code} className="card">
-                  <h3>{item.title}</h3>
-                  <p className="code-box">
-                    <code>{item.code}</code>
-                  </p>
-                  <p>{item.whenToUse}</p>
+              {toolsReference.map((tool) => (
+                <article key={tool.name} className="card">
+                  <h3>
+                    <code>{tool.name}</code>
+                  </h3>
+                  <p>{tool.usage}</p>
                   <ul className="option-list">
-                    {item.options.map((opt) => (
-                      <li key={opt.name}>
-                        <code>{opt.name}</code>
-                        <span>{opt.desc}</span>
+                    {tool.attributes.map((attr) => (
+                      <li key={attr.key}>
+                        <code>{attr.key}</code>
+                        <span>{attr.desc}</span>
                       </li>
                     ))}
                   </ul>
@@ -256,11 +278,11 @@ export default function DocsPage() {
         <section id="personalizzazione" className="section section-alt">
           <div className="container">
             <div className="section-head">
-              <p className="eyebrow">Aspetto grafico</p>
-              <h2>Adattare colori e bordi al tuo sito</h2>
+              <p className="eyebrow">Sezione 4 · Aspetto grafico</p>
+              <h2>Personalizzare colori e bordi</h2>
               <p>
-                Puoi personalizzare l&apos;aspetto di ricerca e modulo di
-                prenotazione incollando queste regole in{" "}
+                Per armonizzare ricerca, modulo di prenotazione ed elenco alloggi
+                al tuo tema, puoi ridefinire le variabili CSS del plugin in{" "}
                 <strong>Aspetto → Personalizza → CSS aggiuntivo</strong>:
               </p>
             </div>
@@ -268,12 +290,14 @@ export default function DocsPage() {
             <div className="card">
               <pre className="pre-box">
                 <code>{`.hcore-search-wrapper,
-.hcore-booking-wrapper {
+.hcore-booking-wrapper,
+.hcore-rooms-list {
   --hcore-accent: #1d4ed8;
   --hcore-accent-hover: #1e40af;
   --hcore-surface: #ffffff;
   --hcore-surface-alt: #f8fafc;
   --hcore-text: #0f172a;
+  --hcore-muted: #475569;
   --hcore-border: #cbd5e1;
   --hcore-radius: 8px;
 }`}</code>
