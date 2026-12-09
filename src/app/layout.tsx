@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { LocaleProvider } from "@/i18n/LocaleProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Hospitality Booking Core — Motore di Prenotazione per Strutture Ricettive su WordPress",
+  title:
+    "Hospitality Booking Core — Prenotazioni e disponibilità per strutture ricettive",
   description:
-    "Plugin WordPress gratuito e conforme alle regole WordPress.org per gestire alloggi, disponibilità notturna, prenotazioni e hook di estensione.",
+    "Plugin WordPress gratuito per B&B, affittacamere, case vacanza, appartamenti e piccole strutture ricettive: ricerca disponibilità, prenotazioni, blocchi date, calendario ed email.",
 };
 
 export default function RootLayout({
@@ -14,7 +16,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="it">
-      <body>{children}</body>
+      <body>
+        <LocaleProvider>{children}</LocaleProvider>
+      </body>
     </html>
   );
 }
