@@ -6,7 +6,9 @@ export interface FeatureItem {
   description: string;
 }
 
-export interface ScenarioItem {
+export interface TimelineStepItem {
+  number: string;
+  badge: string;
   title: string;
   description: string;
 }
@@ -53,22 +55,32 @@ export interface SiteContent {
     backToHome: string;
   };
   home: {
+    navLinks: {
+      demo: string;
+      flow: string;
+      features: string;
+      faq: string;
+    };
     heroBadge: string;
     heroTitle: string;
-    heroLeadBefore: string;
-    heroLeadAfter: string;
-    openDocsCta: string;
-    exploreFeaturesCta: string;
-    panelLabel: string;
-    panelItems: { title: string; description: string }[];
+    heroLead: string;
+    primaryCta: string;
+    secondaryCta: string;
+    proofItems: { value: string; label: string }[];
+    demoEyebrow: string;
+    demoTitle: string;
+    demoSubtitle: string;
+    flowEyebrow: string;
+    flowTitle: string;
+    flowSubtitle: string;
+    timelineSteps: TimelineStepItem[];
     featuresEyebrow: string;
     featuresTitle: string;
     featuresSubtitle: string;
     keyFeatures: FeatureItem[];
-    scenariosEyebrow: string;
-    scenariosTitle: string;
-    scenariosSubtitle: string;
-    scenarios: ScenarioItem[];
+    ctaBannerTitle: string;
+    ctaBannerSubtitle: string;
+    ctaBannerButton: string;
     faqEyebrow: string;
     faqTitle: string;
     faqSubtitle: string;
@@ -138,9 +150,10 @@ export const CSS_SNIPPET = `.hcore-search-wrapper,
 export const CONTENT: Record<Locale, SiteContent> = {
   it: {
     meta: {
-      siteTitle: "Hospitality Booking Core — Prenotazioni e disponibilità per strutture ricettive",
+      siteTitle:
+        "Hospitality Booking Core — Prenotazioni dirette su WordPress senza commissioni",
       siteDescription:
-        "Plugin WordPress gratuito per B&B, affittacamere, case vacanza, appartamenti e piccole strutture ricettive: ricerca disponibilità, prenotazioni, blocchi date, calendario ed email.",
+        "Trasforma il tuo sito WordPress in un canale diretto per B&B, case vacanza, affittacamere e piccoli hotel: ricerca disponibilità, modulo precompilato, calendario e email automatiche.",
       docsTitle: "Manuale d'uso — Hospitality Booking Core",
       docsDescription:
         "Manuale d'uso per l'utente finale di Hospitality Booking Core: impostazioni, schede alloggio, gestione prenotazioni, date bloccate, calendario, blocchi, shortcode e CSS.",
@@ -152,126 +165,113 @@ export const CONTENT: Record<Locale, SiteContent> = {
       backToHome: "← Torna alla pagina principale",
     },
     home: {
-      heroBadge: "Plugin WordPress Core · Edizione Gratuita",
+      navLinks: {
+        demo: "Demo live",
+        flow: "Come funziona",
+        features: "Vantaggi",
+        faq: "FAQ",
+      },
+      heroBadge: "Plugin WordPress Gratuito · Zero Commissioni",
       heroTitle:
-        "Ricevi richieste di soggiorno dirette sul tuo sito, con disponibilità sempre sotto controllo.",
-      heroLeadBefore: " è il plugin gratuito per WordPress pensato per B&B, affittacamere, case vacanza, appartamenti e piccole strutture ricettive: permette ai visitatori di cercare alloggi liberi nelle date desiderate e ti aiuta a gestire ogni richiesta in modo ordinato direttamente nella bacheca WordPress.",
-      heroLeadAfter: "",
-      openDocsCta: "Apri il manuale d'uso",
-      exploreFeaturesCta: "Esplora le funzionalità",
-      panelLabel: "In sintesi per la tua struttura",
-      panelItems: [
+        "Trasforma le visite al tuo sito in richieste di prenotazione dirette.",
+      heroLead:
+        "Niente intermediari, zero commissioni e nessuna doppia prenotazione: l'ospite verifica le date, vede il totale del soggiorno e invia la richiesta precompilata direttamente nella tua bacheca WordPress.",
+      primaryCta: "Prova il flusso ospite",
+      secondaryCta: "Manuale d'uso",
+      proofItems: [
+        { value: "0%", label: "Commissioni sulle richieste dirette" },
+        { value: "Notte × Notte", label: "Controllo anti-overbooking e multi-unità" },
+        { value: "100% Nativo", label: "Blocchi Gutenberg, shortcode ed email" },
+      ],
+      demoEyebrow: "Demo interattiva",
+      demoTitle: "Prova l'esperienza del tuo ospite in 3 click",
+      demoSubtitle:
+        "Simula una ricerca reale: scegli date e ospiti, confronta gli alloggi liberi con totale calcolato e invia una richiesta precompilata.",
+      flowEyebrow: "Dal click al check-in",
+      flowTitle: "Come funziona in 3 passaggi",
+      flowSubtitle:
+        "Un flusso lineare che riduce telefonate incomplete e ti lascia il pieno controllo in WordPress.",
+      timelineSteps: [
         {
-          title: "Ricerca immediata e modulo precompilato",
+          number: "01",
+          badge: "Sul tuo sito",
+          title: "L'ospite cerca e sceglie",
           description:
-            "L'ospite vede alloggi liberi e totale notti, poi passa alla scheda dell'alloggio con date e ospiti già compilati.",
+            "Imposta check-in, check-out e ospiti: vede solo gli alloggi liberi con soggiorno minimo rispettato e totale notti già calcolato.",
         },
         {
-          title: "Controllo notturno, blocchi date e multi-unità",
+          number: "02",
+          badge: "Automatico",
+          title: "Richiesta inviata e notti impegnate",
           description:
-            "Le notti vengono impegnate alla richiesta, gestite con blocchi manuali e liberate automaticamente se annulli.",
+            "Il modulo si apre già precompilato; all'invio le singole notti vengono bloccate per evitare sovrapposizioni e partono le email.",
         },
         {
-          title: "Calendario, email, GDPR e blocchi pronti",
+          number: "03",
+          badge: "In WordPress",
+          title: "Confermi dal calendario",
           description:
-            "Gestisci stati in bacheca, calendario mensile, notifiche email, consenso privacy e blocco Elenco Alloggi sul sito.",
+            "Gestisci stati (In attesa, Confermata, Annullata), blocchi manuali per manutenzione e griglia mensile in un click.",
         },
       ],
-      featuresEyebrow: "Funzionalità chiave",
-      featuresTitle:
-        "Tutto ciò che serve per gestire alloggi e richieste dal tuo sito",
+      featuresEyebrow: "Perché sceglierlo",
+      featuresTitle: "Tutto ciò che serve per vendere soggiorni dal tuo sito",
       featuresSubtitle:
-        "Dalla ricerca delle date da parte del visitatore fino all'organizzazione delle prenotazioni, del calendario e delle impostazioni nella bacheca WordPress.",
+        "Pensato per B&B, affittacamere, case vacanza e piccole strutture ricettive che vogliono semplicità e controllo.",
       keyFeatures: [
         {
-          badge: "Ricerca e tariffe",
-          title: "Ricerca disponibilità e calcolo automatico del totale notti",
+          badge: "Conversione",
+          title: "Zero attriti per l'ospite",
           description:
-            "L'ospite imposta check-in, check-out, adulti e bambini e visualizza gli alloggi liberi compatibili con periodo, soggiorno minimo e capienza, completi del totale calcolato sulle notti.",
+            "Date, adulti e bambini passano automaticamente dalla ricerca alla scheda alloggio: meno campi da riscrivere, più richieste complete.",
         },
         {
-          badge: "Prenotazione rapida",
-          title: "Modulo di prenotazione sulla scheda alloggio con dati precompilati",
+          badge: "Disponibilità",
+          title: "Stop alle doppie prenotazioni",
           description:
-            "Selezionando l'alloggio dai risultati di ricerca o dalla scheda dedicata, il modulo riceve automaticamente alloggio, date e ospiti, riducendo passaggi ripetitivi e richieste incomplete.",
+            "Controllo notte per notte su unità multiple e rilascio istantaneo delle date se una richiesta viene annullata.",
         },
         {
-          badge: "Zero sovrapposizioni",
-          title: "Disponibilità notte per notte, blocchi date e gestione multi-unità",
+          badge: "Controllo",
+          title: "Calendario mensile e blocchi date",
           description:
-            "Il sistema verifica e blocca le singole notti del soggiorno tenendo conto delle unità disponibili, delle prenotazioni attive e dei blocchi date manuali per manutenzione o chiusura.",
+            "Visualizzi l'occupazione a colpo d'occhio e chiudi camere o intervalli per manutenzione o uso privato.",
         },
         {
-          badge: "Schede alloggio complete",
-          title: "Tariffe, capienza, notti minime, tipologie e dotazioni",
+          badge: "Conformità & SEO",
+          title: "GDPR, email brandizzate e Schema.org",
           description:
-            "Configuri tariffa base a notte, adulti e bambini massimi, unità totali, notti minime e superficie (mq), organizzando tutto per Tipologie alloggio e Dotazioni.",
-        },
-        {
-          badge: "Calendario e bacheca",
-          title: "Calendario mensile, stati prenotazione e rilascio automatico notti",
-          description:
-            "Gestisci le prenotazioni tra In attesa, Confermata, Annullata e Completata con azioni rapide, calendario mensile occupazione e rilascio automatico delle notti in caso di annullamento.",
-        },
-        {
-          badge: "Privacy, email e SEO",
-          title: "Consenso GDPR, pagamento in struttura, email personalizzabili e Schema.org",
-          description:
-            "Include casella di consenso privacy con link automatico alla Privacy Policy, pagamento in struttura, modelli email modificabili con segnaposto e dati strutturati Schema.org opzionali.",
+            "Consenso privacy integrato, pagamento in struttura, notifiche personalizzabili con segnaposto e dati strutturati per Google.",
         },
       ],
-      scenariosEyebrow: "Adatto a diverse realtà",
-      scenariosTitle: "Un alleato pratico per l'accoglienza",
-      scenariosSubtitle:
-        "Che tu gestisca poche camere o più appartamenti, il plugin adatta disponibilità, unità, blocchi e capienza alle regole della tua struttura.",
-      scenarios: [
-        {
-          title: "B&B e affittacamere",
-          description:
-            "Trasforma le visite al sito in richieste chiare con date, ospiti e camera già selezionati, evitando scambi di email o telefonate incomplete.",
-        },
-        {
-          title: "Case vacanza e appartamenti",
-          description:
-            "Imposta soggiorni minimi, capienza e tariffe per notte per mostrare solo soluzioni adatte al periodo richiesto e liberare subito le date in caso di annullamento.",
-        },
-        {
-          title: "Piccoli hotel e strutture multi-unità",
-          description:
-            "Gestisci più unità identiche della stessa categoria e blocchi manuali per manutenzione o chiusura, con controllo della disponibilità notte per notte.",
-        },
-      ],
+      ctaBannerTitle: "Pronto ad attivare le prenotazioni dirette sul tuo sito?",
+      ctaBannerSubtitle:
+        "Configura alloggi, tariffe ed email in pochi minuti seguendo la guida rapida passo-passo.",
+      ctaBannerButton: "Apri la guida di avvio rapido →",
       faqEyebrow: "Domande frequenti",
       faqTitle: "Risposte rapide prima di iniziare",
       faqSubtitle:
-        "Chiarimenti su compatibilità con il tema, disponibilità notturna, unità multiple, blocchi date, pagamenti, GDPR ed email.",
+        "I dubbi più comuni su tema, multi-unità, blocco date e GDPR.",
       faqs: [
         {
           question: "Serve un tema WordPress particolare per usare il plugin?",
           answer:
-            "No. Hospitality Booking Core funziona con temi WordPress standard e mette a disposizione variabili CSS per adattare colori, superfici, bordi e arrotondamenti allo stile del tuo sito.",
+            "No. Funziona con qualsiasi tema WordPress standard e offre variabili CSS per allineare colori, bordi e arrotondamenti all'identità del tuo sito.",
         },
         {
-          question: "Come fa il plugin a impedire doppie prenotazioni sulle stesse date?",
+          question: "Come evita le sovrapposizioni sulle stesse date?",
           answer:
-            "Quando viene creata una prenotazione non annullata, il plugin registra e blocca le singole notti comprese tra check-in e check-out. Se imposti una prenotazione su Annullata, le notti vengono rilasciate automaticamente e tornano disponibili; se provi a ripristinare una prenotazione annullata su date ormai occupate, il plugin blocca l'operazione e ti avvisa del conflitto.",
+            "Ogni prenotazione attiva blocca le singole notti tra check-in e check-out. In caso di annullamento le notti tornano subito libere; in caso di ripristino il sistema verifica che non ci siano conflitti.",
         },
         {
-          question:
-            "Posso gestire più camere identiche della stessa tipologia o bloccare date per manutenzione?",
+          question: "Gestisce più camere uguali e chiusure per manutenzione?",
           answer:
-            "Sì. Nella scheda dell'alloggio imposti Unità totali (ad esempio 3 camere uguali): l'alloggio resta prenotabile finché c'è almeno un'unità libera per ogni notte del periodo richiesto. Inoltre, in Date bloccate puoi bloccare intervalli di date e unità per manutenzione, uso privato o chiusura stagionale.",
+            "Sì: imposti il numero di unità totali per ogni alloggio e puoi aggiungere blocchi date manuali per manutenzione, uso privato o chiusura stagionale.",
         },
         {
-          question: "Posso impostare un soggiorno minimo e limiti per adulti e bambini?",
+          question: "Include consenso GDPR, email automatiche e Schema.org?",
           answer:
-            "Sì. Ogni alloggio consente di definire Notti minime, Adulti massimi e Bambini massimi, così ricerca e creazione prenotazioni rispettano capienza e durata minima del soggiorno.",
-        },
-        {
-          question:
-            "Come funzionano pagamenti, consenso GDPR, email e dati strutturati SEO?",
-          answer:
-            "Il plugin gestisce richieste di prenotazione con opzione Pagamento in struttura, consenso privacy esplicito (GDPR) con collegamento automatico alla pagina Privacy Policy, email personalizzabili tramite segnaposto all'invio e al cambio di stato, oltre ai dati strutturati Schema.org (LodgingBusiness e HotelRoom) attivabili dalle impostazioni.",
+            "Sì: casella privacy con link automatico alla Privacy Policy, modelli email personalizzabili con segnaposto, pagamento in struttura e markup Schema.org attivabile dalle impostazioni.",
         },
       ],
     },
@@ -450,9 +450,9 @@ export const CONTENT: Record<Locale, SiteContent> = {
   en: {
     meta: {
       siteTitle:
-        "Hospitality Booking Core — Booking & Availability for Hospitality Properties",
+        "Hospitality Booking Core — Direct WordPress Bookings Without Commissions",
       siteDescription:
-        "Free WordPress plugin for B&Bs, guesthouses, vacation rentals, apartments, and small hospitality properties: availability search, bookings, date blocks, calendar, and emails.",
+        "Turn your WordPress site into a direct booking channel for B&Bs, vacation rentals, guesthouses, and small hotels: availability search, prefilled form, calendar, and automated emails.",
       docsTitle: "User Manual — Hospitality Booking Core",
       docsDescription:
         "End-user guide for Hospitality Booking Core: settings, accommodation profiles, booking management, blocked dates, calendar, blocks, shortcodes, and CSS.",
@@ -464,127 +464,113 @@ export const CONTENT: Record<Locale, SiteContent> = {
       backToHome: "← Back to homepage",
     },
     home: {
-      heroBadge: "WordPress Core Plugin · Free Edition",
+      navLinks: {
+        demo: "Live demo",
+        flow: "How it works",
+        features: "Benefits",
+        faq: "FAQ",
+      },
+      heroBadge: "Free WordPress Plugin · Zero Commissions",
       heroTitle:
-        "Receive direct stay requests on your website, with availability always under control.",
-      heroLeadBefore:
-        " is the free WordPress plugin built for B&Bs, guesthouses, vacation rentals, apartments, and small hospitality properties: it lets visitors search available accommodations for their dates and helps you manage every request cleanly inside the WordPress dashboard.",
-      heroLeadAfter: "",
-      openDocsCta: "Open the user manual",
-      exploreFeaturesCta: "Explore features",
-      panelLabel: "At a glance for your property",
-      panelItems: [
+        "Turn website visitors into direct stay requests.",
+      heroLead:
+        "No middlemen, zero commissions, and no double bookings: guests check real-time dates, see their stay total, and submit a prefilled request straight into your WordPress dashboard.",
+      primaryCta: "Try guest flow",
+      secondaryCta: "User manual",
+      proofItems: [
+        { value: "0%", label: "Commission fees on direct requests" },
+        { value: "Night × Night", label: "Anti-overbooking & multi-unit engine" },
+        { value: "100% Native", label: "Gutenberg blocks, shortcodes & emails" },
+      ],
+      demoEyebrow: "Interactive demo",
+      demoTitle: "Experience your guest's journey in 3 clicks",
+      demoSubtitle:
+        "Test a real stay search: pick dates and guests, compare available accommodations with calculated totals, and send a prefilled request.",
+      flowEyebrow: "From click to check-in",
+      flowTitle: "How it works in 3 steps",
+      flowSubtitle:
+        "A streamlined flow that eliminates incomplete inquiries and keeps you in full control inside WordPress.",
+      timelineSteps: [
         {
-          title: "Instant search & prefilled form",
+          number: "01",
+          badge: "On your site",
+          title: "Guest searches & picks",
           description:
-            "Guests check free accommodations and nightly totals, then move to the accommodation page with dates and guests already filled in.",
+            "Sets check-in, check-out, and guests: sees only available accommodations matching minimum stay rules with nightly totals calculated.",
         },
         {
-          title: "Nightly control, date blocks & multi-unit",
+          number: "02",
+          badge: "Automated",
+          title: "Request sent & nights held",
           description:
-            "Nights are reserved on request, managed with manual blocks, and released automatically when a booking is cancelled.",
+            "The booking form opens prefilled; on submit, individual nights are locked to prevent overlaps and email alerts go out.",
         },
         {
-          title: "Calendar, emails, GDPR & blocks ready",
+          number: "03",
+          badge: "In WordPress",
+          title: "Confirm from the calendar",
           description:
-            "Manage statuses in wp-admin, monthly occupancy calendar, email notifications, privacy consent, and the Accommodations List block.",
+            "Manage statuses (Pending, Confirmed, Cancelled), manual maintenance blocks, and the monthly grid in one click.",
         },
       ],
-      featuresEyebrow: "Key features",
-      featuresTitle:
-        "Everything you need to manage accommodations and requests from your site",
+      featuresEyebrow: "Why choose it",
+      featuresTitle: "Everything you need to sell stays directly from your site",
       featuresSubtitle:
-        "From guest date searches to organizing bookings, occupancy calendar, and settings inside the WordPress dashboard.",
+        "Built for B&Bs, guesthouses, vacation rentals, and small properties seeking speed and clarity.",
       keyFeatures: [
         {
-          badge: "Search & rates",
-          title: "Availability search & automatic nightly stay total",
+          badge: "Conversion",
+          title: "Frictionless guest experience",
           description:
-            "Guests set check-in, check-out, adults, and children and view available accommodations matching dates, minimum stay, and guest capacity, with total stay pricing calculated across nights.",
+            "Dates, adults, and children carry over automatically from search to the accommodation form—fewer fields to retype, more completed requests.",
         },
         {
-          badge: "Fast booking",
-          title: "Booking form on accommodation pages with prefilled details",
+          badge: "Availability",
+          title: "Stop double bookings",
           description:
-            "When selecting an accommodation from search results or visiting its page, the booking form receives the accommodation, dates, and guest counts automatically, reducing friction and incomplete requests.",
+            "Night-by-night tracking across multiple units with instant date release whenever a booking is cancelled.",
         },
         {
-          badge: "Zero double bookings",
-          title: "Night-by-night availability, date blocks & multi-unit support",
+          badge: "Control",
+          title: "Monthly calendar & date blocks",
           description:
-            "The plugin checks and blocks individual stay nights based on total units, active bookings, and manual date blocks for maintenance, private use, or seasonal closures.",
+            "Inspect occupancy at a glance and block rooms or date ranges for maintenance, private use, or seasonal closures.",
         },
         {
-          badge: "Complete profiles",
-          title: "Rates, capacity, minimum nights, types & amenities",
+          badge: "Compliance & SEO",
+          title: "GDPR, branded emails & Schema.org",
           description:
-            "Configure base nightly rate, max adults, max children, total units, minimum nights, and floor size (sqm), organized with Accommodation Types and Amenities.",
-        },
-        {
-          badge: "Calendar & admin",
-          title: "Monthly calendar, booking statuses & automatic night release",
-          description:
-            "Manage bookings across Pending, Confirmed, Cancelled, and Completed with quick actions, a monthly occupancy calendar, and automatic night release when cancelling.",
-        },
-        {
-          badge: "Privacy, email & SEO",
-          title: "GDPR consent, pay at property, custom emails & Schema.org",
-          description:
-            "Includes privacy policy consent with an automatic link to your Privacy Policy page, Pay at Property configuration, customizable email templates with placeholders, and optional Schema.org JSON-LD.",
+            "Built-in privacy consent, Pay at Property option, customizable placeholder emails, and Google-ready structured data.",
         },
       ],
-      scenariosEyebrow: "Built for hospitality",
-      scenariosTitle: "A practical tool for welcoming guests",
-      scenariosSubtitle:
-        "Whether you run a few rooms or multiple apartments, the plugin adapts availability, units, blocks, and capacity to your property rules.",
-      scenarios: [
-        {
-          title: "B&Bs and guesthouses",
-          description:
-            "Turn website visits into clear requests with dates, guests, and room already selected, avoiding back-and-forth emails or incomplete phone inquiries.",
-        },
-        {
-          title: "Vacation rentals and apartments",
-          description:
-            "Set minimum stay nights, capacity, and nightly rates to show only matching stays and immediately free up dates when a booking is cancelled.",
-        },
-        {
-          title: "Small hotels and multi-unit properties",
-          description:
-            "Manage multiple identical units in the same category along with manual date blocks for maintenance or closure, with night-by-night availability checks.",
-        },
-      ],
+      ctaBannerTitle: "Ready to launch direct bookings on your WordPress site?",
+      ctaBannerSubtitle:
+        "Set up accommodations, nightly rates, and email templates in minutes with our step-by-step quickstart.",
+      ctaBannerButton: "Open the quickstart guide →",
       faqEyebrow: "Frequently asked questions",
       faqTitle: "Quick answers before getting started",
       faqSubtitle:
-        "Details on theme compatibility, nightly availability, multiple units, date blocks, payments, GDPR, and emails.",
+        "Key details on theme compatibility, multi-unit rooms, date blocks, and GDPR.",
       faqs: [
         {
           question: "Do I need a special WordPress theme to use the plugin?",
           answer:
-            "No. Hospitality Booking Core works with standard WordPress themes and provides CSS custom properties so you can match colors, surfaces, borders, and border radius to your site design.",
+            "No. It works with standard WordPress themes and provides CSS variables to align colors, borders, and radius with your brand.",
         },
         {
-          question: "How does the plugin prevent double bookings on the same dates?",
+          question: "How does it prevent overlapping bookings on the same dates?",
           answer:
-            "When a non-cancelled booking is created, the plugin records and blocks each night from check-in up to check-out. Setting a booking to Cancelled automatically releases its nights so they become available again; restoring a cancelled booking back to Pending or Confirmed re-checks availability and blocks the restore with a conflict notice if dates or units are no longer free.",
+            "Every active booking locks individual nights from check-in to check-out. Cancelling a booking automatically frees those nights; restoring it checks for conflicts first.",
         },
         {
-          question:
-            "Can I manage multiple identical rooms or block dates for maintenance?",
+          question: "Can it manage identical rooms and maintenance closures?",
           answer:
-            "Yes. In each accommodation profile you set Total units (for example, 3 identical rooms): the accommodation stays bookable as long as at least one unit is free for every night requested. In addition, under Blocked Dates you can block date ranges and units for maintenance, private use, or seasonal closures.",
+            "Yes: configure Total Units per accommodation and add manual date blocks for maintenance, private use, or off-season closures.",
         },
         {
-          question: "Can I set a minimum stay and limits for adults and children?",
+          question: "Are GDPR consent, custom emails, and Schema.org included?",
           answer:
-            "Yes. Each accommodation lets you configure Minimum nights, Max adults, and Max children so both search results and booking creation enforce guest capacity and minimum stay length.",
-        },
-        {
-          question:
-            "How do payments, GDPR consent, emails, and SEO structured data work?",
-          answer:
-            "The plugin supports booking requests with Pay at property settings, explicit GDPR privacy consent with an automatic link to your WordPress Privacy Policy page, customizable email templates with placeholders on creation and status changes, and optional Schema.org JSON-LD (LodgingBusiness and HotelRoom) in Settings.",
+            "Yes: explicit privacy consent linked to your Privacy Policy page, customizable email templates with placeholders, Pay at Property, and optional Schema.org JSON-LD.",
         },
       ],
     },
